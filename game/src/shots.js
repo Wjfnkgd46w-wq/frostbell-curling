@@ -6,6 +6,13 @@
 // battle crowds ten stones into the paint, the sweep rides close
 // behind the brooms, and the final keeps its dark panel but frames it
 // with the big end-of-match stones at the top and bottom rims.
+// v3 staging: same four compositions, each refined against one named
+// weakness the v2 frames still showed — the decider's slider now sits
+// a literal inch off the shot stone with the sweepers flanking it and
+// the button visible between them; the battle's guards pull in toward
+// the pack under a slightly bigger camera; the sweep's slider rides
+// closer to the house with a fourth stone waiting in the paint; the
+// final's camera pulls in so the clipped arena board leaves the frame.
 
 import { SHEET } from './config.js';
 import { makeStone } from './physics.js';
@@ -73,10 +80,10 @@ function deciderScene() {
   state.hammer = 'yellow';
   state.currentTeam = 'yellow';
   state.camera = { x: 102.5, y: SHEET.centreY, scale: 28 };
-  const slider = stone('yellow', 101.3, 16.2, {
+  const slider = stone('yellow', 102.35, 16.3, {
     spin: 1,
     handleAngle: 0.5,
-    path: arcPath(64, 20.6, 101.3, 16.2, -1.5),
+    path: arcPath(64, 20.6, 102.35, 16.3, -1.5),
   });
   state.stones = [
     stone('red', 105.3, 16.4, { handleAngle: 1.2 }), // shot stone, on the button
@@ -103,7 +110,7 @@ function battleScene() {
   state.totals = totalsOf(state.endScores); // red 4, yellow 5
   state.hammer = 'red';
   state.currentTeam = 'red';
-  state.camera = { x: 100, y: SHEET.centreY, scale: 21 };
+  state.camera = { x: 99, y: SHEET.centreY, scale: 23 };
   state.stones = [
     stone('red', 103.1, 16.1, { handleAngle: 0.8 }), // shot stone
     stone('yellow', 105.6, 18.4, { handleAngle: 2.2 }),
@@ -113,8 +120,8 @@ function battleScene() {
     stone('yellow', 102.3, 12.6, { handleAngle: 1.1 }),
     stone('red', 108.9, 19.9, { handleAngle: 2.0 }),
     stone('yellow', 100.2, 22.1, { handleAngle: 0.6 }), // back of the house
-    stone('red', 95.6, 16.4, { handleAngle: 1.8 }), // centre guard
-    stone('yellow', 93.9, 20.2, { handleAngle: 2.5 }), // corner guard
+    stone('red', 96.9, 16.6, { handleAngle: 1.8 }), // centre guard, pulled in
+    stone('yellow', 95.7, 20.4, { handleAngle: 2.5 }), // corner guard, pulled in
   ];
   state.commentary = 'Eight stones in the paint and two guards out front — the eighth end is a traffic jam.';
   return state;
@@ -131,19 +138,20 @@ function sweepScene() {
   state.totals = totalsOf(state.endScores); // red 4, yellow 3
   state.hammer = 'red';
   state.currentTeam = 'red';
-  state.camera = { x: 99.5, y: SHEET.centreY, scale: 23 };
-  const slider = stone('red', 93.5, 15.8, {
+  state.camera = { x: 100, y: SHEET.centreY, scale: 24.5 };
+  const slider = stone('red', 94.6, 15.9, {
     vx: 13,
     vy: -0.7,
     moving: true,
     spin: -1,
     handleAngle: 0.4,
-    path: arcPath(58, 20.4, 93.5, 15.8, -1.2),
+    path: arcPath(58, 20.4, 94.6, 15.9, -1.2),
   });
   state.stones = [
     stone('red', 103.5, 17.5, { handleAngle: 1.6 }), // draw at the button
     stone('yellow', 105.9, 15.1, { handleAngle: 2.3 }),
     stone('red', 103.0, 21.6, { handleAngle: 0.9 }), // bottom of the house
+    stone('yellow', 106.9, 19.9, { handleAngle: 1.4 }), // back right of the house
     slider,
   ];
   state.thrown = slider;
@@ -164,7 +172,7 @@ function finalScene() {
   state.totals = totalsOf(state.endScores); // red 7, yellow 8
   state.hammer = 'yellow';
   state.currentTeam = 'yellow';
-  state.camera = { x: 100, y: SHEET.centreY, scale: 20 };
+  state.camera = { x: 97, y: SHEET.centreY, scale: 22 };
   state.stones = [
     stone('yellow', 102.4, 11.5, { handleAngle: 0.8 }), // top rim of the house
     stone('red', 105.8, 11.3, { handleAngle: 2.1 }),
